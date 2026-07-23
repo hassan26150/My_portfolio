@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { FiX, FiGithub, FiExternalLink, FiCheck } from 'react-icons/fi';
-import { BsLightningChargeFill } from 'react-icons/bs';
+import { BsLightningChargeFill, BsAndroid2 } from 'react-icons/bs';
+import { FiDownload } from 'react-icons/fi';
 import './ProjectModal.css';
 
 export default function ProjectModal({ project, onClose }) {
@@ -46,6 +47,33 @@ export default function ProjectModal({ project, onClose }) {
             <h3 className="modal-section-title">Overview</h3>
             <p className="modal-text">{project.longDescription}</p>
           </div>
+
+          {(project.images?.length > 0 || project.videos?.length > 0) && (
+            <div className="modal-section">
+              <h3 className="modal-section-title">Media Gallery</h3>
+              <div className="media-gallery">
+                {project.videos?.map((video, i) => (
+                  <div key={`video-${i}`} className="media-item">
+                    <video controls className="project-video" src={video} />
+                  </div>
+                ))}
+                {project.images?.map((image, i) => (
+                  <div key={`image-${i}`} className="media-item">
+                    <img 
+                      src={image} 
+                      alt={`${project.title} screenshot ${i + 1}`} 
+                      className="project-image" 
+                      loading="lazy"
+                      onError={(e) => {
+                        e.target.style.display = 'none';
+                        e.target.parentElement.style.display = 'none';
+                      }}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="modal-section">
             <h3 className="modal-section-title">
@@ -98,6 +126,16 @@ export default function ProjectModal({ project, onClose }) {
           </div>
 
           <div className="modal-actions">
+            {project.apk && (
+              <a
+                href={project.apk}
+                download
+                className="btn btn-primary"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+              >
+                <FiDownload size={18} /> Download APK
+              </a>
+            )}
             {project.github && project.github !== '#' && (
               <a
                 href={project.github}

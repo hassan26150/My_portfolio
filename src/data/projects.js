@@ -25,6 +25,15 @@ const projects = [
       'Dynamic prompt engineering grounded in live vehicle state data',
       'Fault-tolerant API handling with retry/backoff logic'
     ],
+    images: [
+      '/projects/easycar/images/screenshot1.png',
+      '/projects/easycar/images/screenshot2.png'
+    ],
+    videos: [
+      '/projects/easycar/videos/demo1.mp4',
+      '/projects/easycar/videos/demo2.mp4'
+    ],
+    apk: '/projects/easycar/apk/easycar.apk',
     github: 'https://github.com/hassan26150/easyCarV4.git',
     color: '#00D4FF',
   },
@@ -53,6 +62,11 @@ const projects = [
       'Batch-computed recommendation scores with pre-caching for instant reads',
       'High-IO scraper service decoupled from core API for platform availability'
     ],
+    images: [],
+    videos: [
+      '/projects/pennywise/videos/demo.mp4'
+    ],
+    apk: '/projects/pennywise/apk/pennywise.apk',
     github: 'https://github.com/hassan26150/PennyWiseProject.git',
     color: '#8B5CF6',
   },
@@ -72,6 +86,9 @@ const projects = [
       'File sharing & secure authentication',
       'Responsive design inspired by Zoom & Google Meet'
     ],
+    images: [],
+    videos: [],
+    apk: null,
     github: 'https://github.com/hassan26150/CodeAlpha_ProductionReady_VideoConfrencingApp_full_stack_internProject.git',
     color: '#00D4FF',
   },
@@ -91,6 +108,9 @@ const projects = [
       'User search & secure authentication',
       'Scalable architecture'
     ],
+    images: [],
+    videos: [],
+    apk: null,
     github: '#',
     color: '#8B5CF6',
   },
@@ -110,6 +130,9 @@ const projects = [
       'Admin dashboard with product management',
       'Image uploads via Cloudinary'
     ],
+    images: [],
+    videos: [],
+    apk: null,
     github: '#',
     color: '#00D4FF',
   }
