@@ -26,14 +26,13 @@ const projects = [
       'Fault-tolerant API handling with retry/backoff logic'
     ],
     images: [
-      '/projects/easycar/images/screenshot1.png',
-      '/projects/easycar/images/screenshot2.png'
+      '/projects/easycar/images/Succesfully_fetching_data_from_carECU.jpeg'
     ],
     videos: [
       '/projects/easycar/videos/EasyCar_Walkthrough.mp4',
       '/projects/easycar/videos/Successfull_testing_video.mp4'
     ],
-    apk: '/projects/easycar/apk/easycar.apk',
+    apk: '/projects/easycar/apk/application-715e8ac7-3756-4877-a4da-ef7e5b18e53b (1).apk',
     github: 'https://github.com/hassan26150/easyCarV4.git',
     color: '#00D4FF',
   },
@@ -66,7 +65,7 @@ const projects = [
     videos: [
       '/projects/pennywise/videos/demo.mp4'
     ],
-    apk: '/projects/pennywise/apk/pennywise.apk',
+    apk: '/projects/pennywise/apk/application-c2b85de5-0867-408d-903b-afa07dc57a6c.apk',
     github: 'https://github.com/hassan26150/PennyWiseProject.git',
     color: '#8B5CF6',
   },
