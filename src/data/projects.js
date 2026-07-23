@@ -30,8 +30,8 @@ const projects = [
       '/projects/easycar/images/screenshot2.png'
     ],
     videos: [
-      '/projects/easycar/videos/demo1.mp4',
-      '/projects/easycar/videos/demo2.mp4'
+      '/projects/easycar/videos/EasyCar_Walkthrough.mp4',
+      '/projects/easycar/videos/Successfull_testing_video.mp4'
     ],
     apk: '/projects/easycar/apk/easycar.apk',
     github: 'https://github.com/hassan26150/easyCarV4.git',
