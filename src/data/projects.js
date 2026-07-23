@@ -32,7 +32,7 @@ const projects = [
       '/projects/easycar/videos/EasyCar_Walkthrough.mp4',
       '/projects/easycar/videos/Successfull_testing_video.mp4'
     ],
-    apk: '/projects/easycar/apk/application-715e8ac7-3756-4877-a4da-ef7e5b18e53b (1).apk',
+    apk: null,
     github: 'https://github.com/hassan26150/easyCarV4.git',
     color: '#00D4FF',
   },
