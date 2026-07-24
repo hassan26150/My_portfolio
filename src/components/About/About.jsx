@@ -70,7 +70,7 @@ export default function About() {
               Comfortable across the entire ML lifecycle: synthetic data generation, feature engineering, model training, and microservice deployment. I combine strong engineering fundamentals with AI-augmented development to build fast without compromising on system design.
             </p>
             <p className="about-bio">
-              Currently completing my <span className="text-highlight">BS in Software Engineering</span> at the University of Central Punjab, Lahore.
+              Graduated with a <span className="text-highlight">BS in Software Engineering</span> from the University of Central Punjab, Lahore.
             </p>
 
             <div className="about-highlights">
