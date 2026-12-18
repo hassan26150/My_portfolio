@@ -1,5 +1,93 @@
 const projects = [
   {
+    id: 'kova-3d',
+    title: 'KOVA 3D',
+    subtitle: 'Interactive 3D Runway & Lookbook',
+    category: '3D & Creative Web',
+    featured: true,
+    description: 'An interactive 3D fashion runway and lookbook experience featuring a six-look depth-of-field ring carousel, interactive garment pins, and a curated styling bag.',
+    longDescription: `KOVA 3D ("Try the Look") is an interactive 3D runway showcase built with custom Web Components and spatial CSS/JS depth-of-field transitions. Users rotate through six editorial silhouettes on a 3D stage, inspect individual garment pieces via interactive pins, browse the AW26 Lookbook modal, and export a curated outfit shortlist.`,
+    stack: ['Web Components', 'CSS 3D', 'JavaScript', 'Responsive UI'],
+    features: [
+      '6-look interactive 3D ring stage with depth-of-field blur and smooth morph transitions',
+      'Interactive garment pins ("In this look") with piece-level inspection and size selection',
+      'AW26 Lookbook modal to jump directly to any silhouette on the 3D runway stage',
+      'Curated styling bag drawer with outfit shortlist export',
+      'Keyboard, swipe, and autoplay navigation controls'
+    ],
+    technicalHighlights: [
+      'Custom <runway-section> Web Component architecture with zero framework overhead',
+      'Hardware-accelerated 3D stage positioning and perspective depth blur',
+      'Accessible ARIA live regions, dialog modals, and keyboard navigation'
+    ],
+    images: [
+      '/projects/kova3d/preview.png'
+    ],
+    videos: [],
+    apk: null,
+    liveUrl: 'https://kova3d.vercel.app/',
+    github: '#',
+    color: '#aa88ff',
+  },
+  {
+    id: 'alpencrest',
+    title: 'AlpenCrest',
+    subtitle: 'Luxury Alpine Residences Experience',
+    category: '3D & Creative Web',
+    featured: true,
+    description: 'A luxury architectural showcase for AlpenCrest Residences featuring atmospheric twilight visuals, scroll-driven elevation jumps, and editorial typography.',
+    longDescription: `AlpenCrest Residences ("Live Above the Pines") is an architectural and luxury real-estate web experience. Designed with Playfair Display and Montserrat typography over an alpine twilight backdrop, it guides visitors through residences, amenities, architecture, location, and gallery views with smooth scroll-driven transitions.`,
+    stack: ['React', 'Vite', 'React Router', 'CSS3'],
+    features: [
+      'Atmospheric architectural hero showcasing glass-and-timber alpine tower',
+      'Scroll-driven section progression ("Jump to Arrival" through "Jump to Level 32")',
+      'Dedicated navigation for Chalets, Amenities, Architecture, Location, and Gallery',
+      'Interactive "Book a Viewing" and "Explore the Chalets" flows'
+    ],
+    technicalHighlights: [
+      'Client-side routing with React Router and smooth view transitions',
+      'Editorial serif + geometric sans typographic pairing',
+      'Responsive viewport-fit layout across desktop and mobile'
+    ],
+    images: [
+      '/projects/alpencrest/preview.png'
+    ],
+    videos: [],
+    apk: null,
+    liveUrl: 'https://alpencrest.vercel.app/',
+    github: '#',
+    color: '#aa88ff',
+  },
+  {
+    id: 'cinder-and-crumb',
+    title: 'Cinder & Crumb',
+    subtitle: 'Interactive Culinary & Motion Showcase',
+    category: '3D & Creative Web',
+    featured: true,
+    description: 'A dark editorial restaurant concept website featuring an exploded layered burger centerpiece, scroll-driven ingredient assembly, and warm gold-on-charcoal aesthetics.',
+    longDescription: `Cinder & Crumb is a concept culinary web experience built around a deep charcoal (#110E09) palette and high-contrast editorial typography. Its centerpiece features a suspended, exploded-layer burger that assembles dynamically as the visitor scrolls through Burgers, Shawarma, Fries, Drinks, and Menu sections.`,
+    stack: ['React', 'Vite', 'CSS3', 'Motion'],
+    features: [
+      'Exploded 3D-style layered burger centerpiece with progressive loading and scroll assembly',
+      'Dark charcoal (#110E09) and warm gold editorial visual identity',
+      'Sectioned menu navigation for Burgers, Shawarma, Fries, Drinks, and Order Now',
+      'High-contrast editorial typography with smooth interactive CTAs'
+    ],
+    technicalHighlights: [
+      'Scroll-linked visual staging and layered composition',
+      'Custom asset preloading progress indicator',
+      'Responsive layout tailored for culinary storytelling'
+    ],
+    images: [
+      '/projects/cinderandcrumb/preview.png'
+    ],
+    videos: [],
+    apk: null,
+    liveUrl: 'https://cinderandcrumb.vercel.app/',
+    github: '#',
+    color: '#aa88ff',
+  },
+  {
     id: 'easycar',
     title: 'Easy Car',
     subtitle: 'AI/ML Automotive Diagnostics Platform',

@@ -1,0 +1,124 @@
+.experiments-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.experiments-header-col {
+  position: sticky;
+  top: 100px;
+}
+
+.experiment-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.experiments-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.experiment-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.experiment-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--background);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.experiment-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.experiment-video-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, rgba(170, 136, 255, 0.16), #050507 75%);
+}
+
+.experiment-idx {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 8px;
+  background: rgba(0, 0, 0, 0.78);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font-size: 11px;
+}
+
+.experiment-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.experiment-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.experiment-title {
+  font-size: 1.15rem;
+  color: var(--text-strong);
+}
+
+.experiment-ref {
+  font-size: 10px;
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  padding: 2px 7px;
+}
+
+.experiment-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.experiment-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+@media (max-width: 1060px) {
+  .experiments-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .experiments-header-col {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .experiments-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

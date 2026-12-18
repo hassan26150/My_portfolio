@@ -1,8 +1,8 @@
 .loader-overlay {
   position: fixed;
   inset: 0;
-  background: var(--bg-primary);
-  z-index: 10000;
+  z-index: 9998;
+  background: var(--background);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -12,45 +12,45 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
+  padding: 24px;
 }
 
-.loader-logo {
-  font-family: var(--font-mono);
-  font-size: 2.5rem;
-  font-weight: 700;
+.loader-emblem svg {
+  display: block;
+}
+
+.loader-identity {
   display: flex;
+  flex-direction: column;
   align-items: center;
+  gap: 6px;
+  text-align: center;
 }
 
-.loader-bracket {
-  color: var(--accent-blue);
+.loader-name {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-strong);
 }
 
-.loader-text {
-  color: var(--text-primary);
-  margin: 0 4px;
+.loader-sub {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
 }
 
 .loader-bar-container {
-  width: 200px;
-  height: 3px;
-  background: var(--bg-tertiary);
-  border-radius: var(--radius-full);
+  width: 220px;
+  height: 1px;
+  background: var(--line);
   overflow: hidden;
 }
 
 .loader-bar {
   height: 100%;
-  background: var(--accent-gradient);
-  border-radius: var(--radius-full);
-  box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
-}
-
-.loader-label {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  letter-spacing: 3px;
-  text-transform: uppercase;
+  background: var(--accent);
 }

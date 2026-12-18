@@ -4,64 +4,65 @@ import { FiMapPin, FiCode, FiBriefcase, FiCpu } from 'react-icons/fi';
 import './About.css';
 
 export default function About() {
-  const [ref, isVisible] = useScrollReveal(0.2);
+  const [ref, isVisible] = useScrollReveal(0.15);
 
   const highlights = [
     { icon: FiCpu, label: 'AI/ML Systems', value: 'End-to-End' },
-    { icon: FiCode, label: 'Full Stack', value: 'Mobile + Web' },
+    { icon: FiCode, label: 'Full Stack & 3D', value: 'Web + Mobile' },
     { icon: FiBriefcase, label: 'Experience', value: 'Production-Grade' },
     { icon: FiMapPin, label: 'Location', value: 'Lahore, PK' },
   ];
 
   return (
-    <section className="section about" id="about">
-      <div className="grid-pattern" />
+    <section className="section section-surface about" id="about">
       <div className="container" ref={ref}>
         <motion.div
           className="about-header"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <span className="section-label">About Me</span>
+          <span className="section-label">01 // About Me</span>
           <h2 className="section-title">
-            Building the <span className="gradient-text">Future</span> with Code & AI
+            Building the <span className="gradient-text">Future</span> with Code, 3D &amp; AI
           </h2>
         </motion.div>
 
         <div className="about-grid">
           <motion.div
             className="about-photo-wrapper"
-            initial={{ opacity: 0, x: -40 }}
+            initial={{ opacity: 0, x: -30 }}
             animate={isVisible ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.2 }}
+            transition={{ duration: 0.65, delay: 0.15 }}
           >
-            <div className="about-photo-container">
-              <img 
-                src="/profile.jpg" 
-                alt="Muhammad Hassan Arshad" 
-                className="profile-image"
-                onError={(e) => {
-                  e.target.style.display = 'none';
-                  e.target.nextSibling.style.display = 'flex';
-                }}
-              />
-              <div className="photo-placeholder" id="profile-photo-area" style={{ display: 'none' }}>
-                <div className="photo-icon">
+            <div className="about-photo-frame studio-card">
+              <div className="about-photo-container">
+                <img
+                  src="/profile.jpg"
+                  alt="Muhammad Hassan Arshad"
+                  className="profile-image"
+                  onError={(e) => {
+                    e.target.style.display = 'none';
+                    e.target.nextSibling.style.display = 'flex';
+                  }}
+                />
+                <div className="photo-placeholder" id="profile-photo-area" style={{ display: 'none' }}>
                   <span className="photo-initials">HA</span>
+                  <span className="mono-label">Profile Image</span>
                 </div>
-                <span className="photo-label">Photo not found</span>
               </div>
-              <div className="photo-border-glow" />
-              <div className="photo-dots" />
+              <div className="about-photo-caption">
+                <span className="mono-label">MUHAMMAD HASSAN ARSHAD</span>
+                <span className="mono-label" style={{ color: 'var(--accent)' }}>BS SOFTWARE ENGINEERING</span>
+              </div>
             </div>
           </motion.div>
 
           <motion.div
             className="about-content"
-            initial={{ opacity: 0, x: 40 }}
+            initial={{ opacity: 0, x: 30 }}
             animate={isVisible ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.3 }}
+            transition={{ duration: 0.65, delay: 0.25 }}
           >
             <p className="about-bio">
               Software Engineer with hands-on experience building production AI/ML systems end-to-end — from trained predictive models to deployed Generative AI pipelines. I design and ship microservices architectures, train and deploy machine learning models, integrate LLMs and diffusion models into production mobile apps, and build full-stack web platforms from scratch.
@@ -77,17 +78,16 @@ export default function About() {
               {highlights.map((item, i) => (
                 <motion.div
                   key={item.label}
-                  className="highlight-card glass-card"
-                  initial={{ opacity: 0, y: 20 }}
+                  className="highlight-card studio-card"
+                  initial={{ opacity: 0, y: 16 }}
                   animate={isVisible ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.5, delay: 0.4 + i * 0.1 }}
-                  whileHover={{ scale: 1.05 }}
+                  transition={{ duration: 0.45, delay: 0.35 + i * 0.08 }}
                 >
-                  <item.icon className="highlight-icon" size={22} />
-                  <div className="highlight-info">
-                    <span className="highlight-value">{item.value}</span>
-                    <span className="highlight-label">{item.label}</span>
+                  <div className="highlight-top">
+                    <item.icon className="highlight-icon" size={18} />
+                    <span className="mono-label">{item.label}</span>
                   </div>
+                  <span className="highlight-value">{item.value}</span>
                 </motion.div>
               ))}
             </div>

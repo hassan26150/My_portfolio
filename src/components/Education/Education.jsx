@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
-import { FiBookOpen, FiAward } from 'react-icons/fi';
+import { FiBookOpen, FiCheckCircle, FiMapPin, FiCalendar } from 'react-icons/fi';
 import { education } from '../../data/experience';
 import './Education.css';
 
@@ -12,29 +12,26 @@ export default function Education() {
       <div className="container" ref={ref}>
         <motion.div
           className="edu-header"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <span className="section-label">Education</span>
+          <span className="section-label">06 // Education</span>
           <h2 className="section-title">
             Academic <span className="gradient-text">Background</span>
           </h2>
         </motion.div>
 
-        {education.map((edu, i) => (
+        {education.map((edu) => (
           <motion.div
             key={edu.id}
-            className="edu-card glass-card"
-            initial={{ opacity: 0, y: 40 }}
+            className="edu-card studio-card"
+            initial={{ opacity: 0, y: 28 }}
             animate={isVisible ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            whileHover={{ scale: 1.01 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
           >
-            <div className="edu-card-accent" />
-
             <div className="edu-icon-wrapper">
-              <FiBookOpen size={28} />
+              <FiBookOpen size={24} />
             </div>
 
             <div className="edu-content">
@@ -42,27 +39,33 @@ export default function Education() {
                 <div>
                   <h3 className="edu-degree">{edu.degree}</h3>
                   <p className="edu-institution">{edu.institution}</p>
-                  <p className="edu-location">{edu.location}</p>
+                  <div className="edu-meta-row">
+                    <span className="edu-meta-item">
+                      <FiMapPin size={13} />
+                      {edu.location}
+                    </span>
+                    <span className="edu-meta-item">
+                      <FiCalendar size={13} />
+                      {edu.period}
+                    </span>
+                  </div>
                 </div>
-                <div className="edu-period-badge">
-                  <FiAward size={14} />
-                  {edu.period}
-                </div>
+
+                {edu.status && (
+                  <div className="edu-status-badge">
+                    <FiCheckCircle size={14} />
+                    <span>{edu.status}</span>
+                  </div>
+                )}
               </div>
 
               <div className="edu-coursework">
                 <h4 className="coursework-title">Relevant Coursework</h4>
                 <div className="coursework-tags">
-                  {edu.coursework.map((course, j) => (
-                    <motion.span
-                      key={course}
-                      className="coursework-tag"
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      animate={isVisible ? { opacity: 1, scale: 1 } : {}}
-                      transition={{ duration: 0.3, delay: 0.3 + j * 0.05 }}
-                    >
+                  {edu.coursework.map((course) => (
+                    <span key={course} className="coursework-tag">
                       {course}
-                    </motion.span>
+                    </span>
                   ))}
                 </div>
               </div>

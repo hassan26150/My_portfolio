@@ -6,46 +6,157 @@ import projects from '../../data/projects';
 import ProjectModal from '../ProjectModal/ProjectModal';
 import './Projects.css';
 
-const filters = ['All', 'AI/ML', 'Full Stack'];
+const filters = ['All', '3D & Creative Web', 'AI/ML', 'Full Stack'];
+
+function ProjectCard({ project, index, isVisible, onSelect, featured }) {
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const previewImg = project.images?.[0];
+
+  const handleMouseMove = (e) => {
+    if (window.innerWidth < 768) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rx: -y * 5, ry: x * 6 });
+  };
+
+  const handleMouseLeave = () => setTilt({ rx: 0, ry: 0 });
+
+  return (
+    <motion.article
+      className={`project-card studio-card ${featured ? 'featured-card' : 'regular-card'}`}
+      initial={{ opacity: 0, y: 28 }}
+      animate={isVisible ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.5, delay: Math.min(index * 0.08, 0.4) }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      onClick={() => onSelect(project)}
+      style={{
+        transform: `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+      }}
+    >
+      <div className="project-preview-wrap">
+        {previewImg ? (
+          <img
+            src={previewImg}
+            alt={`${project.title} preview`}
+            className="project-preview-img"
+            loading="lazy"
+          />
+        ) : (
+          <div className="project-preview-fallback">
+            <span className="mono-label">{project.category}</span>
+            <span className="fallback-title">{project.title}</span>
+          </div>
+        )}
+        <div className="project-preview-overlay">
+          <span className="mono-label preview-index">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <span className="project-badge">{project.category}</span>
+        </div>
+      </div>
+
+      <div className="project-card-content">
+        <div className="project-title-row">
+          <div>
+            <h3 className="project-title">{project.title}</h3>
+            <p className="project-subtitle">{project.subtitle}</p>
+          </div>
+        </div>
+
+        <p className="project-desc">{project.description}</p>
+
+        <div className="project-stack">
+          {project.stack.slice(0, featured ? 6 : 4).map((tech) => (
+            <span key={tech} className="stack-tag">{tech}</span>
+          ))}
+          {project.stack.length > (featured ? 6 : 4) && (
+            <span className="stack-tag stack-more">
+              +{project.stack.length - (featured ? 6 : 4)}
+            </span>
+          )}
+        </div>
+
+        <div className="project-card-footer">
+          <button
+            type="button"
+            className="project-link case-study-link"
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelect(project);
+            }}
+          >
+            <span>Case Study</span>
+            <FiArrowRight size={14} />
+          </button>
+
+          <div className="project-links">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-live-btn"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <span>Live Demo</span>
+                <FiExternalLink size={13} />
+              </a>
+            )}
+            {project.github && project.github !== '#' && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-icon-link"
+                onClick={(e) => e.stopPropagation()}
+                aria-label={`${project.title} GitHub repository`}
+              >
+                <FiGithub size={16} />
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </motion.article>
+  );
+}
 
 export default function Projects() {
-  const [ref, isVisible] = useScrollReveal(0.1);
+  const [ref, isVisible] = useScrollReveal(0.08);
   const [activeFilter, setActiveFilter] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
 
   const filtered = activeFilter === 'All'
     ? projects
-    : projects.filter(p => p.category === activeFilter);
+    : projects.filter((p) => p.category === activeFilter);
 
-  const featured = filtered.filter(p => p.featured);
-  const regular = filtered.filter(p => !p.featured);
+  const featured = filtered.filter((p) => p.featured);
+  const regular = filtered.filter((p) => !p.featured);
 
   return (
-    <section className="section projects" id="projects">
+    <section className="section section-surface projects" id="projects">
       <div className="container" ref={ref}>
         <motion.div
           className="projects-header"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <span className="section-label">Featured Work</span>
+          <span className="section-label">03 // Selected Works</span>
           <h2 className="section-title">
-            Projects & <span className="gradient-text">Case Studies</span>
+            Featured <span className="gradient-text">Projects</span> &amp; Case Studies
           </h2>
-          <p className="section-subtitle" style={{ margin: '0 auto' }}>
-            Production-grade systems spanning AI/ML, microservices, and full-stack development.
+          <p className="section-subtitle">
+            Interactive 3D web experiences, AI/ML platforms, and production full-stack applications.
           </p>
         </motion.div>
 
-        <motion.div
-          className="project-filters"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.2 }}
-        >
+        <div className="project-filters">
           {filters.map((f) => (
             <button
+              type="button"
               key={f}
               className={`filter-btn ${activeFilter === f ? 'active' : ''}`}
               onClick={() => setActiveFilter(f)}
@@ -53,7 +164,7 @@ export default function Projects() {
               {f}
             </button>
           ))}
-        </motion.div>
+        </div>
 
         <AnimatePresence mode="wait">
           <motion.div
@@ -61,137 +172,34 @@ export default function Projects() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
           >
-            {/* Featured Projects - Large Cards */}
             {featured.length > 0 && (
               <div className="featured-projects">
                 {featured.map((project, i) => (
-                  <motion.div
+                  <ProjectCard
                     key={project.id}
-                    className="project-card featured-card glass-card"
-                    initial={{ opacity: 0, y: 40 }}
-                    animate={isVisible ? { opacity: 1, y: 0 } : {}}
-                    transition={{ duration: 0.6, delay: 0.15 * i }}
-                    whileHover={{ y: -6 }}
-                    onClick={() => setSelectedProject(project)}
-                  >
-                    <div className="project-card-glow" style={{
-                      background: `radial-gradient(ellipse at top, ${project.color}15, transparent 60%)`
-                    }} />
-
-                    <div className="project-card-content">
-                      <div className="project-card-top">
-                        <span className="project-badge" style={{
-                          background: `${project.color}15`,
-                          color: project.color,
-                          border: `1px solid ${project.color}30`
-                        }}>
-                          {project.category}
-                        </span>
-                        <span className="featured-tag">Featured</span>
-                      </div>
-
-                      <h3 className="project-title">{project.title}</h3>
-                      <p className="project-subtitle">{project.subtitle}</p>
-                      <p className="project-desc">{project.description}</p>
-
-                      <div className="project-stack">
-                        {project.stack.slice(0, 6).map(tech => (
-                          <span key={tech} className="stack-tag">{tech}</span>
-                        ))}
-                        {project.stack.length > 6 && (
-                          <span className="stack-tag stack-more">+{project.stack.length - 6}</span>
-                        )}
-                      </div>
-
-                      <div className="project-card-footer">
-                        <button
-                          className="project-link case-study-link"
-                          onClick={(e) => { e.stopPropagation(); setSelectedProject(project); }}
-                        >
-                          View Case Study <FiArrowRight />
-                        </button>
-                        <div className="project-links">
-                          {project.github && project.github !== '#' && (
-                            <a
-                              href={project.github}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="project-icon-link"
-                              onClick={e => e.stopPropagation()}
-                              aria-label="GitHub"
-                            >
-                              <FiGithub size={18} />
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  </motion.div>
+                    project={project}
+                    index={i}
+                    isVisible={isVisible}
+                    onSelect={setSelectedProject}
+                    featured
+                  />
                 ))}
               </div>
             )}
 
-            {/* Regular Projects - Smaller Grid */}
             {regular.length > 0 && (
               <div className="regular-projects">
                 {regular.map((project, i) => (
-                  <motion.div
+                  <ProjectCard
                     key={project.id}
-                    className="project-card regular-card glass-card"
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={isVisible ? { opacity: 1, y: 0 } : {}}
-                    transition={{ duration: 0.5, delay: 0.1 * i + 0.3 }}
-                    whileHover={{ y: -4 }}
-                    onClick={() => setSelectedProject(project)}
-                  >
-                    <div className="project-card-content">
-                      <div className="project-card-top">
-                        <span className="project-badge" style={{
-                          background: `${project.color}15`,
-                          color: project.color,
-                          border: `1px solid ${project.color}30`
-                        }}>
-                          {project.category}
-                        </span>
-                      </div>
-
-                      <h3 className="project-title small">{project.title}</h3>
-                      <p className="project-subtitle small">{project.subtitle}</p>
-                      <p className="project-desc small">{project.description}</p>
-
-                      <div className="project-stack">
-                        {project.stack.slice(0, 4).map(tech => (
-                          <span key={tech} className="stack-tag">{tech}</span>
-                        ))}
-                        {project.stack.length > 4 && (
-                          <span className="stack-tag stack-more">+{project.stack.length - 4}</span>
-                        )}
-                      </div>
-
-                      <div className="project-card-footer">
-                        <button
-                          className="project-link"
-                          onClick={(e) => { e.stopPropagation(); setSelectedProject(project); }}
-                        >
-                          Details <FiArrowRight />
-                        </button>
-                        {project.github && project.github !== '#' && (
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="project-icon-link"
-                            onClick={e => e.stopPropagation()}
-                            aria-label="GitHub"
-                          >
-                            <FiGithub size={18} />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </motion.div>
+                    project={project}
+                    index={featured.length + i}
+                    isVisible={isVisible}
+                    onSelect={setSelectedProject}
+                    featured={false}
+                  />
                 ))}
               </div>
             )}

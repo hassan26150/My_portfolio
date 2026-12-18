@@ -36,9 +36,8 @@ export default function CustomCursor() {
     document.addEventListener('mouseleave', handleMouseLeave);
     document.addEventListener('mouseenter', handleMouseEnter);
 
-    // Track hoverable elements
     const addHoverListeners = () => {
-      const hoverElements = document.querySelectorAll('a, button, .hoverable, input, textarea, .glass-card, .project-card, .skill-card');
+      const hoverElements = document.querySelectorAll('a, button, .hoverable, input, textarea, .studio-card, .project-card, .skill-category-card');
       hoverElements.forEach(el => {
         el.addEventListener('mouseenter', () => setIsHovering(true));
         el.addEventListener('mouseleave', () => setIsHovering(false));
@@ -94,8 +93,8 @@ export default function CustomCursor() {
           top: follower.y,
         }}
         animate={{
-          scale: isHovering ? 1.8 : isClicking ? 0.9 : 1,
-          opacity: isHovering ? 0.6 : 0.4,
+          scale: isHovering ? 1.25 : isClicking ? 0.85 : 1,
+          opacity: isHovering ? 0.75 : 0.55,
         }}
         transition={{ duration: 0.2 }}
       />
